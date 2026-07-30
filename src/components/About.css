@@ -1,0 +1,69 @@
+.about-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  background: var(--surface);
+  border: 1.5px solid var(--green-soft);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  box-shadow: var(--shadow-soft);
+}
+
+.about-portrait-ring {
+  width: clamp(120px, 18vw, 180px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg-deep);
+  border: 4px solid var(--green-mid);
+  outline: 3px dashed var(--green-soft);
+  outline-offset: 7px;
+  overflow: hidden;
+}
+
+.about-portrait-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-portrait-emoji {
+  font-size: clamp(3rem, 8vw, 4.5rem);
+}
+
+.about-para {
+  color: var(--ink-muted);
+  margin-bottom: 1em;
+  max-width: 56ch;
+}
+
+.seed-packets {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0;
+  margin: 1.4rem 0 0;
+}
+
+.seed-packet {
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: var(--bg-deep);
+  border: 1.5px dashed var(--green-mid);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 640px) {
+  .about-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .seed-packets {
+    justify-content: center;
+  }
+}

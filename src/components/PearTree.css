@@ -1,0 +1,112 @@
+.orchard-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.tree-wrap {
+  position: relative;
+}
+
+.tree-svg {
+  width: 100%;
+  height: auto;
+}
+
+.tree-pear {
+  position: absolute;
+  background: none;
+  border: none;
+  padding: 0;
+  filter: drop-shadow(0 6px 8px rgba(43, 61, 38, 0.2));
+  border-radius: 50%;
+}
+
+.tree-pear:focus-visible {
+  outline: 2.5px solid var(--pear-blush);
+  outline-offset: 4px;
+}
+
+.tree-pear.is-selected {
+  filter: drop-shadow(0 6px 14px rgba(232, 199, 111, 0.65));
+}
+
+.orchard-detail {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.project-card {
+  position: relative;
+  background: var(--surface);
+  border: 1.5px solid var(--green-soft);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.project-card-pear {
+  position: absolute;
+  top: -22px;
+  right: 24px;
+  transform: rotate(12deg);
+  filter: drop-shadow(0 4px 6px rgba(43, 61, 38, 0.18));
+}
+
+.project-title {
+  font-size: 1.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.project-desc {
+  color: var(--ink-muted);
+  margin-bottom: 1.2rem;
+}
+
+.project-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0 0 1.4rem;
+}
+
+.project-tags li {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--green-deep);
+  background: var(--bg-deep);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+
+.project-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.project-links a {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* mobile: swap the tree for a card grid */
+.orchard-grid {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .orchard-layout {
+    display: none;
+  }
+  .orchard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+}
