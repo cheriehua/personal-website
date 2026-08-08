@@ -15,16 +15,17 @@
 }
 
 .hero-kicker {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(1.1rem, 2.4vw, 1.4rem);
-  color: var(--ink-muted);
-  margin-bottom: 0.4rem;
+  font-family: var(--font-hand);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  color: var(--hint-ink);
+  margin-bottom: 0.1rem;
+  transform: rotate(-2deg);
 }
 
 .hero-name {
-  font-size: clamp(2.8rem, 9vw, 5.5rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(3.1rem, 10vw, 6.4rem);
+  letter-spacing: -0.025em;
   color: var(--ink);
 }
 
@@ -48,7 +49,9 @@
   color: var(--bg);
   font-weight: 600;
   text-decoration: none;
-  border-radius: 999px;
+  /* slightly off-square and tilted, like a hand-stamped label */
+  border-radius: 4px;
+  transform: rotate(-0.8deg);
   box-shadow: var(--shadow-soft);
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
 }
@@ -61,14 +64,46 @@
 .hero-pear {
   position: absolute;
   z-index: 1;
+  /* eases the pear over when it reappears somewhere new */
+  transition: top 0.6s ease, left 0.6s ease;
 }
 
 .hero-pear-btn {
+  position: relative;
   background: none;
   border: none;
   padding: 0;
   filter: drop-shadow(0 8px 12px rgba(43, 61, 38, 0.18));
   transition: filter 0.3s ease;
+}
+
+/* the pencilled "click me!" annotation */
+.pear-hint {
+  position: absolute;
+  /* the circle occupies the upper part of the viewBox, so nudge the
+     whole thing up to sit around the pear rather than below it */
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -42%) rotate(-7deg);
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0.85;
+  /* escape the global svg { max-width: 100% }, which would otherwise
+     clamp this to the button width and squash the circle */
+  max-width: none;
+}
+
+.pear-hint-text {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 20px;
+  font-style: italic;
+  letter-spacing: 0.4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-pear {
+    transition: none;
+  }
 }
 
 .hero-pear-btn:hover {

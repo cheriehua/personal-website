@@ -6,7 +6,7 @@ export default function GardenBed() {
   return (
     <section className="section garden" id="skills">
       <p className="section-kicker">The Garden Bed</p>
-      <h2 className="section-title">Skills, freshly grown</h2>
+      <h2 className="section-title">Skills</h2>
       <p className="section-blurb">
         These are the tools I use every day. Hover over a plant to see how it's
         doing.

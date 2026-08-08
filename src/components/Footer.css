@@ -42,7 +42,7 @@
 
 .footer-sleeping-pear {
   position: relative;
-  transform: rotate(66deg) translateY(6px);
+  transform-origin: center bottom;
 }
 
 .footer-zzz {

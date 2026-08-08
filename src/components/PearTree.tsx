@@ -17,7 +17,7 @@ export default function PearTree() {
   return (
     <section className="section orchard" id="projects">
       <p className="section-kicker">The Pear Tree</p>
-      <h2 className="section-title">Projects, ready to pick</h2>
+      <h2 className="section-title">Projects</h2>
       <p className="section-blurb">
         Each pear on this tree is something I've built. Pick one to take a
         closer look.

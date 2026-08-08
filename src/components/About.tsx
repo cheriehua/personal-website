@@ -13,10 +13,8 @@ export default function About() {
         transition={{ duration: 0.7, ease: "easeOut" }}
       >
         <div className="about-portrait" aria-hidden="true">
-          {/* TODO: replace the emoji with a real photo:
-              <img src="/me.jpg" alt="Cherie Hua" /> */}
           <div className="about-portrait-ring">
-            <span className="about-portrait-emoji">🧑‍🌾</span>
+            <img src="/cherie-portrait.jpg" alt="Cherie Hua" />
           </div>
         </div>
 
@@ -24,9 +22,7 @@ export default function About() {
           <p className="section-kicker">{about.kicker}</p>
           <h2 className="section-title">{about.title}</h2>
           {about.paragraphs.map((text, i) => (
-            <p key={i} className="about-para">
-              {text}
-            </p>
+            <p key={i} className="about-para" dangerouslySetInnerHTML={{ __html: text }} />
           ))}
 
           <ul className="seed-packets">

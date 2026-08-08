@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
@@ -61,7 +61,6 @@ export default function Hero({ started }: HeroProps) {
           animate={state}
           transition={{ duration: 0.6 }}
         >
-          hello, I'm
         </motion.p>
 
         <motion.h1
@@ -105,10 +104,10 @@ export default function Hero({ started }: HeroProps) {
         </motion.a>
       </div>
 
-      {/* floating pears — click one! */}
-      <FloatingPear mx={mx} my={my} size={64} px={22} py={14} bobDur={4.2} style={{ top: "22%", left: "12%" }} className="hero-pear--lg" />
-      <FloatingPear mx={mx} my={my} size={44} px={-30} py={20} bobDur={5.1} style={{ top: "30%", right: "14%" }} />
-      <FloatingPear mx={mx} my={my} size={34} px={14} py={-18} bobDur={3.6} style={{ bottom: "24%", right: "24%" }} />
+      {/* floating pears, click one! the first is annotated to invite it */}
+      <FloatingPear mx={mx} my={my} size={64} px={22} py={14} bobDur={4.2} spot={{ top: 22, left: 12 }} className="hero-pear--lg" hint />
+      <FloatingPear mx={mx} my={my} size={44} px={-30} py={20} bobDur={5.1} spot={{ top: 30, left: 82 }} />
+      <FloatingPear mx={mx} my={my} size={34} px={14} py={-18} bobDur={3.6} spot={{ top: 66, left: 74 }} />
 
       <motion.div
         className="hero-scroll-hint"
@@ -125,6 +124,11 @@ export default function Hero({ started }: HeroProps) {
 
 /* ------------------------------------------------------------------ */
 
+type Spot = { top: number; left: number };
+
+/** how long the drop-and-bounce animation runs */
+const FALL_MS = 1900;
+
 type FloatingPearProps = {
   mx: MotionValue<number>;
   my: MotionValue<number>;
@@ -133,14 +137,29 @@ type FloatingPearProps = {
   px: number;
   py: number;
   bobDur: number;
-  style: React.CSSProperties;
+  /** starting position, as percentages of the hero */
+  spot: Spot;
   className?: string;
+  /** show the "click me!" sketch annotation */
+  hint?: boolean;
 };
 
-function FloatingPear({ mx, my, size, px, py, bobDur, style, className }: FloatingPearProps) {
+/** picks a fresh spot, keeping clear of the centered text column */
+function randomSpot(): Spot {
+  const top = 16 + Math.random() * 58; // 16% – 74%
+  const onLeft = Math.random() < 0.5;
+  const left = onLeft
+    ? 6 + Math.random() * 14 // 6% – 20%
+    : 74 + Math.random() * 16; // 74% – 90%
+  return { top, left };
+}
+
+function FloatingPear({ mx, my, size, px, py, bobDur, spot, className, hint }: FloatingPearProps) {
   const reduced = useReducedMotion();
   const [phase, setPhase] = useState<"floating" | "falling">("floating");
   const [dropY, setDropY] = useState(0);
+  const [pos, setPos] = useState<Spot>(spot);
+  const [picked, setPicked] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   const x = useTransform(mx, (v) => v * px);
@@ -152,11 +171,26 @@ function FloatingPear({ mx, my, size, px, py, bobDur, style, className }: Floati
     const hero = ref.current.closest("section");
     const floor = hero ? hero.getBoundingClientRect().bottom : window.innerHeight;
     setDropY(Math.max(floor - rect.bottom - 8, 60));
+    setPicked(true);
     setPhase("falling");
   };
 
+  // once it has fallen and faded, bring it back somewhere new
+  useEffect(() => {
+    if (phase !== "falling") return;
+    const timer = setTimeout(() => {
+      setPos(randomSpot());
+      setPhase("floating");
+    }, FALL_MS + 600);
+    return () => clearTimeout(timer);
+  }, [phase]);
+
   return (
-    <motion.div ref={ref} className={`hero-pear ${className ?? ""}`} style={{ ...style, x, y }}>
+    <motion.div
+      ref={ref}
+      className={`hero-pear ${className ?? ""}`}
+      style={{ top: `${pos.top}%`, left: `${pos.left}%`, x, y }}
+    >
       {phase === "floating" ? (
         <motion.button
           className="hero-pear-btn"
@@ -174,6 +208,7 @@ function FloatingPear({ mx, my, size, px, py, bobDur, style, className }: Floati
           >
             <Pear size={size} />
           </motion.span>
+          {hint && !picked && <ClickMeSketch size={size} />}
         </motion.button>
       ) : (
         <motion.div
@@ -184,16 +219,63 @@ function FloatingPear({ mx, my, size, px, py, bobDur, style, className }: Floati
             opacity: [1, 1, 1, 1, 1, 1, 0],
           }}
           transition={{
-            duration: 1.9,
+            duration: FALL_MS / 1000,
             times: [0, 0.34, 0.5, 0.64, 0.75, 0.84, 1],
+            // one easing per gap between the 7 keyframes
             ease: ["easeIn", "easeOut", "easeIn", "easeOut", "easeIn", "linear"],
           }}
-          onAnimationComplete={() => setTimeout(() => setPhase("floating"), 700)}
         >
           <Pear size={size} />
         </motion.div>
       )}
     </motion.div>
+  );
+}
+
+/**
+ * A hand-drawn circle and "click me!" note, in the style of a
+ * pencil annotation in a sketchbook.
+ */
+function ClickMeSketch({ size }: { size: number }) {
+  // keep the 130x150 viewBox ratio so the circle stays round, sized
+  // generously around the pear with room underneath for the note
+  const w = size * 2.1;
+  const h = w * (150 / 130);
+
+  return (
+    <motion.svg
+      className="pear-hint"
+      viewBox="0 0 130 150"
+      width={w}
+      height={h}
+      aria-hidden="true"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 1.8, duration: 0.9 }}
+    >
+      {/* the loose, slightly wobbly circle */}
+      <motion.path
+        d="M65 16 C 92 15, 113 42, 112 71 C 111 101, 88 124, 62 123
+           C 36 122, 16 98, 17 69 C 18 41, 39 17, 65 16
+           C 78 16, 90 21, 98 30"
+        fill="none"
+        stroke="var(--hint-ink)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ delay: 1.9, duration: 1.1, ease: "easeInOut" }}
+      />
+      <text
+        className="pear-hint-text"
+        x="70"
+        y="146"
+        textAnchor="middle"
+        fill="var(--hint-ink)"
+      >
+        click me!
+      </text>
+    </motion.svg>
   );
 }
 

@@ -63,7 +63,7 @@
   background: var(--surface);
   border: 1.5px solid var(--green-soft);
   padding: 0.15rem 0.6rem;
-  border-radius: 999px;
+  border-radius: 3px;
   white-space: nowrap;
 }
 
@@ -96,7 +96,7 @@
 .garden-soil {
   height: 22px;
   max-width: calc(var(--max-width) - 2rem);
-  margin: -4px auto 0;
+  margin: 1.25rem auto 0;
   background: var(--soil);
   opacity: 0.35;
   border-radius: 999px;

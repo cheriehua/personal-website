@@ -3,13 +3,15 @@ type PearProps = {
   className?: string;
   /** 0 = unripe (soft green), 1 = ripe (mid green + blush) */
   ripeness?: number;
+  /** draws a little face: closed eyes for sleeping, open ones for awake */
+  face?: "none" | "asleep" | "awake";
 };
 
 /**
  * A hand-drawn pear. viewBox is 48x60 with the pear centered
  * horizontally and its stem at the top.
  */
-export default function Pear({ size = 48, className, ripeness = 1 }: PearProps) {
+export default function Pear({ size = 48, className, ripeness = 1, face = "none" }: PearProps) {
   return (
     <svg
       width={size}
@@ -66,6 +68,35 @@ export default function Pear({ size = 48, className, ripeness = 1 }: PearProps) 
       />
       {/* highlight */}
       <ellipse cx="17.5" cy="33" rx="3" ry="5.5" fill="#ffffff" opacity="0.35" />
+
+      {face === "asleep" && (
+        <g stroke="var(--soil)" strokeWidth="1.6" strokeLinecap="round" fill="none">
+          {/* closed, contented eyes */}
+          <path d="M17 35 C 18.5 37, 20.5 37, 22 35" />
+          <path d="M26 35 C 27.5 37, 29.5 37, 31 35" />
+          {/* small sleepy smile */}
+          <path d="M21.5 41 C 23 42.4, 25 42.4, 26.5 41" strokeWidth="1.4" />
+        </g>
+      )}
+
+      {face === "awake" && (
+        <g>
+          {/* open eyes */}
+          <ellipse cx="19.5" cy="35" rx="1.7" ry="2.1" fill="var(--soil)" />
+          <ellipse cx="28.5" cy="35" rx="1.7" ry="2.1" fill="var(--soil)" />
+          {/* eye glints */}
+          <circle cx="20.1" cy="34.3" r="0.55" fill="#ffffff" opacity="0.9" />
+          <circle cx="29.1" cy="34.3" r="0.55" fill="#ffffff" opacity="0.9" />
+          {/* cheerful smile */}
+          <path
+            d="M20.5 40.5 C 22.5 42.8, 25.5 42.8, 27.5 40.5"
+            stroke="var(--soil)"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            fill="none"
+          />
+        </g>
+      )}
     </svg>
   );
 }

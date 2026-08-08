@@ -3,32 +3,37 @@
 /* ---------------------------------- */
 
 :root {
-  /* daytime garden */
-  --bg: #f6f8f0;
-  --bg-deep: #edf2e0;
-  --surface: #ffffff;
-  --surface-veil: rgba(255, 255, 255, 0.72);
+  /* daytime garden: warm butter paper, olive greens */
+  --bg: #f7edd4;
+  --bg-deep: #ecdfba;
+  --surface: #fdf7e6;
+  --surface-veil: rgba(253, 247, 230, 0.78);
 
-  --green-soft: #c8dba4;
-  --green-mid: #a4c76d;
-  --green-accent: #7fa650;
-  --green-deep: #55743a;
+  --green-soft: #b9c088;
+  --green-mid: #8d9a52;
+  --green-accent: #5b6b33;
+  --green-deep: #414d24;
 
-  --pear-blush: #e8c76f;
-  --soil: #8a6f4e;
+  --pear-blush: #c99a3f;
+  --soil: #8a6a3c;
 
-  --ink: #2b3d26;
-  --ink-muted: #5f7355;
+  /* pencil red for the sketched "click me!" note */
+  --hint-ink: #b5563a;
 
-  --shadow: 0 12px 32px rgba(43, 61, 38, 0.1);
-  --shadow-soft: 0 4px 16px rgba(43, 61, 38, 0.07);
+  --ink: #33301f;
+  --ink-muted: #6b6647;
 
-  --radius-lg: 28px;
-  --radius-md: 18px;
-  --radius-sm: 10px;
+  --shadow: 0 12px 32px rgba(51, 48, 31, 0.12);
+  --shadow-soft: 0 4px 16px rgba(51, 48, 31, 0.08);
 
-  --font-display: "Fraunces", "Georgia", serif;
-  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  /* squarer than before; the soft-round look read as generic */
+  --radius-lg: 14px;
+  --radius-md: 8px;
+  --radius-sm: 5px;
+
+  --font-display: "Instrument Serif", "Georgia", serif;
+  --font-body: "Karla", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", "Bradley Hand", cursive;
 
   --max-width: 1080px;
   --space-section: clamp(5rem, 12vh, 9rem);
@@ -36,26 +41,29 @@
   color-scheme: light;
 }
 
-/* nighttime garden */
+/* nighttime garden: warm dark, like a lamp-lit desk */
 [data-theme="night"] {
-  --bg: #171f13;
-  --bg-deep: #10160d;
-  --surface: #212b1b;
-  --surface-veil: rgba(33, 43, 27, 0.72);
+  --bg: #1e1c15;
+  --bg-deep: #15140f;
+  --surface: #29261c;
+  --surface-veil: rgba(41, 38, 28, 0.76);
 
-  --green-soft: #3d5230;
-  --green-mid: #6d8f47;
-  --green-accent: #9dc26a;
-  --green-deep: #c2dc9c;
+  --green-soft: #4a5231;
+  --green-mid: #7d8a4c;
+  --green-accent: #a8b56b;
+  --green-deep: #c9d194;
 
   --pear-blush: #d9b45c;
-  --soil: #5c4a34;
+  --soil: #6b563a;
 
-  --ink: #e8f0dc;
-  --ink-muted: #a9bb97;
+  /* lifted so it stays legible against the dark garden */
+  --hint-ink: #dd8b6b;
 
-  --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-  --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --ink: #f0e9d4;
+  --ink-muted: #b3ab8d;
+
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.32);
 
   color-scheme: dark;
 }
@@ -85,12 +93,32 @@ body {
   overflow-x: hidden;
 }
 
+/* a faint paper grain over everything, so the flat fill reads as stock */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+}
+
+/* multiply would just crush the grain into the dark bg */
+html[data-theme="night"] body::before {
+  mix-blend-mode: screen;
+  opacity: 0.14;
+}
+
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.15;
+  /* Instrument Serif ships at 400 only; anything heavier fakes the bold */
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
   margin: 0;
 }
 
@@ -128,17 +156,38 @@ svg {
 }
 
 .section-title {
-  font-size: clamp(1.9rem, 4.5vw, 2.9rem);
-  margin-bottom: 0.35em;
+  font-size: clamp(2.1rem, 5vw, 3.3rem);
+  margin-bottom: 0.4em;
 }
 
+/* a quick pencil underline, as if the heading were marked up by hand */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 116px;
+  height: 10px;
+  margin-top: 0.24em;
+  opacity: 0.65;
+  background: no-repeat center/100% 100%
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M2 6.5c14-3.2 30-4.4 47-3.6 15 .7 28 2.6 42 1.4' fill='none' stroke='%23b5563a' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+html[data-theme="night"] .section-title::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M2 6.5c14-3.2 30-4.4 47-3.6 15 .7 28 2.6 42 1.4' fill='none' stroke='%23dd8b6b' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* handwritten margin note rather than the usual uppercase eyebrow */
 .section-kicker {
-  font-size: 0.85rem;
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--green-accent);
-  margin-bottom: 0.9em;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--hint-ink);
+  line-height: 1;
+  margin-bottom: 0.35em;
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
 }
 
 .section-blurb {
