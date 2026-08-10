@@ -3,7 +3,7 @@
 My personal site and portfolio, built with a garden theme. Pick a pear off the
 tree to read about a project.
 
-Live at: _(add your URL once it's deployed)_
+Live at: https://cheriehua.vercel.app/
 
 ## Built with
 
