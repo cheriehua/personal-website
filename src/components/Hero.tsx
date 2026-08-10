@@ -237,15 +237,15 @@ function FloatingPear({ mx, my, size, px, py, bobDur, spot, className, hint }: F
  * pencil annotation in a sketchbook.
  */
 function ClickMeSketch({ size }: { size: number }) {
-  // keep the 130x150 viewBox ratio so the circle stays round, sized
+  // keep the 130x158 viewBox ratio so the circle stays round, sized
   // generously around the pear with room underneath for the note
   const w = size * 2.1;
-  const h = w * (150 / 130);
+  const h = w * (158 / 130);
 
   return (
     <motion.svg
       className="pear-hint"
-      viewBox="0 0 130 150"
+      viewBox="0 0 130 158"
       width={w}
       height={h}
       aria-hidden="true"
@@ -260,7 +260,7 @@ function ClickMeSketch({ size }: { size: number }) {
            C 78 16, 90 21, 98 30"
         fill="none"
         stroke="var(--hint-ink)"
-        strokeWidth="2.2"
+        strokeWidth="2.6"
         strokeLinecap="round"
         initial={{ pathLength: 0 }}
         animate={{ pathLength: 1 }}

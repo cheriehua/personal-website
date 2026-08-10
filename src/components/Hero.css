@@ -84,20 +84,21 @@
      whole thing up to sit around the pear rather than below it */
   top: 42%;
   left: 50%;
-  transform: translate(-50%, -42%) rotate(-7deg);
+  transform: translate(-50%, -42%) rotate(-2.5deg);
   pointer-events: none;
   overflow: visible;
-  opacity: 0.85;
   /* escape the global svg { max-width: 100% }, which would otherwise
      clamp this to the button width and squash the circle */
   max-width: none;
 }
 
+/* matches .section-kicker: same hand, weight, and rust ink */
 .pear-hint-text {
-  font-family: var(--font-display, Georgia, serif);
-  font-size: 20px;
-  font-style: italic;
-  letter-spacing: 0.4px;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 26px;
+  font-style: normal;
+  letter-spacing: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

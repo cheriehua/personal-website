@@ -5,12 +5,14 @@ import "./GardenBed.css";
 export default function GardenBed() {
   return (
     <section className="section garden" id="skills">
-      <p className="section-kicker">The Garden Bed</p>
-      <h2 className="section-title">Skills</h2>
-      <p className="section-blurb">
-        These are the tools I use every day. Hover over a plant to see how it's
-        doing.
-      </p>
+      <div className="section-head">
+        <p className="section-kicker">The Tools</p>
+        <h2 className="section-title">Skills</h2>
+        <p className="section-blurb">
+          These are the tools I use every day. Hover over a plant to see how it's
+          doing.
+        </p>
+      </div>
 
       <div className="garden-bed" role="list">
         {skills.map((skill, i) => (

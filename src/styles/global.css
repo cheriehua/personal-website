@@ -190,6 +190,34 @@ html[data-theme="night"] .section-title::after {
   transform-origin: left center;
 }
 
+/*
+ * Hangs the kicker out in the left margin beside the title instead of
+ * stacking it on top, so sections stop reading as one centred column.
+ * Falls back to the stacked order on narrow screens.
+ */
+@media (min-width: 900px) {
+  .section-head {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    column-gap: 1.5rem;
+    align-items: baseline;
+  }
+
+  .section-head .section-kicker {
+    grid-column: 1;
+    text-align: right;
+    margin-bottom: 0;
+    /* nudge down so it sits with the first line of the title */
+    transform: translateY(0.55em) rotate(-2.5deg);
+    transform-origin: right center;
+  }
+
+  .section-head .section-title,
+  .section-head .section-blurb {
+    grid-column: 2;
+  }
+}
+
 .section-blurb {
   color: var(--ink-muted);
   max-width: 42ch;

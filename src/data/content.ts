@@ -10,7 +10,7 @@ export const about = {
   title: "Hi, I'm Cherie.",
   paragraphs: [
     "I'm a frontend engineer with ~3 years of experience. I love performance, design, and testing. I also enjoy doing self-taught courses, especially project-based ones! I find I learn best by doing.",
-    `I was last at Atlassian, working on frontend performance for Confluence. Along with other Confluence frontend teams managed to <a href="https://community.atlassian.com/forums/Confluence-articles/Confluence-So-How-Did-We-Achieve-2x-Performance-in-1-Year/ba-p/3111358" target="_blank" rel="noopener noreferrer">make Confluence page load times 2x faster</a>!`,
+    `I was last at Atlassian, working on frontend performance for Confluence. Along with other Confluence frontend teams, we managed to <a href="https://community.atlassian.com/forums/Confluence-articles/Confluence-So-How-Did-We-Achieve-2x-Performance-in-1-Year/ba-p/3111358" target="_blank" rel="noopener noreferrer">make Confluence page load times 2x faster</a>!`,
   ],
   seedPackets: [
     { emoji: "🎨", label: "loves design" },
@@ -28,9 +28,9 @@ export type Skill = {
 };
 
 export const skills: Skill[] = [
-  { name: "React", note: "where I feel most at home", growth: 1, variant: "sunflower" },
-  { name: "TypeScript", note: "typed and happy about it", growth: 0.92, variant: "fern" },
-  { name: "CSS", note: "layouts and animation by hand", growth: 0.96, variant: "tulip" },
+  { name: "React", note: "where I'm most comfortable", growth: 1, variant: "sunflower" },
+  { name: "TypeScript", note: "my most used language", growth: 0.92, variant: "fern" },
+  { name: "CSS", note: "pure CSS is the most fun!", growth: 0.96, variant: "tulip" },
   { name: "Accessibility", note: "semantic UI that works with a keyboard", growth: 0.85, variant: "bush" },
   { name: "Node & APIs", note: "enough backend to get things done", growth: 0.7, variant: "sprout" },
   { name: "Testing", note: "Jest, React Testing Library, and Playwright", growth: 0.72, variant: "tulip" },

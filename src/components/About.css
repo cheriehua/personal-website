@@ -1,13 +1,19 @@
+/*
+ * Deliberately not a card: the boxed, bordered look made every section
+ * read as the same container. The portrait now sits in the page itself,
+ * offset from the text rather than centred against it.
+ */
 .about-card {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: center;
-  background: var(--surface);
-  border: 1.5px solid var(--green-soft);
-  border-radius: var(--radius-lg);
-  padding: clamp(1.75rem, 4vw, 3rem);
-  box-shadow: var(--shadow-soft);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+  padding: 0;
+}
+
+.about-portrait {
+  /* drops the portrait slightly so it doesn't align flush with the kicker */
+  margin-top: 0.75rem;
 }
 
 .about-portrait-ring {
@@ -21,6 +27,13 @@
   outline: 3px dashed var(--green-soft);
   outline-offset: 7px;
   overflow: hidden;
+  /*
+   * Sits above the page grain (body::before, z-index 9999). The grain
+   * blends with mix-blend-mode, which speckled the dark parts of the
+   * photo — glasses frames and hair especially.
+   */
+  position: relative;
+  z-index: 10000;
 }
 
 .about-portrait-ring img {
