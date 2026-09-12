@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -8,7 +9,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import Pear from "./Pear";
-import { site } from "../data/content";
+import { funFacts, site } from "../data/content";
 import "./Hero.css";
 
 type HeroProps = { started: boolean };
@@ -41,6 +42,19 @@ export default function Hero({ started }: HeroProps) {
   };
 
   const state = started || reduced ? "show" : "hidden";
+
+  const [fact, setFact] = useState<(PickSpot & { id: number; text: string }) | null>(null);
+  const nextFact = useRef(0);
+  const showFact = (at: PickSpot) => {
+    const i = nextFact.current++;
+    setFact({ ...at, id: i, text: funFacts[i % funFacts.length] });
+  };
+
+  useEffect(() => {
+    if (!fact) return;
+    const timer = setTimeout(() => setFact(null), 7000);
+    return () => clearTimeout(timer);
+  }, [fact]);
 
   return (
     <section className="hero" onMouseMove={handleMouseMove} id="top">
@@ -89,25 +103,51 @@ export default function Hero({ started }: HeroProps) {
           animate={state}
           transition={{ delay: 0.7, duration: 0.6 }}
         >
-          {site.role} · {site.tagline}
+          {site.role}
         </motion.p>
 
-        <motion.a
-          className="hero-cta"
-          href="#projects"
+        <motion.div
+          className="hero-actions"
           variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
           initial="hidden"
           animate={state}
           transition={{ delay: 0.9, duration: 0.6 }}
         >
-          see what I've grown <span aria-hidden="true">🍐</span>
-        </motion.a>
+          <a className="hero-cta" href="#projects">
+            Projects
+          </a>
+          <a
+            className="hero-cta hero-cta--secondary"
+            href="/CherieHua_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Resume
+          </a>
+        </motion.div>
       </div>
 
       {/* floating pears, click one! the first is annotated to invite it */}
-      <FloatingPear mx={mx} my={my} size={64} px={22} py={14} bobDur={4.2} spot={{ top: 22, left: 12 }} className="hero-pear--lg" hint />
-      <FloatingPear mx={mx} my={my} size={44} px={-30} py={20} bobDur={5.1} spot={{ top: 30, left: 82 }} />
-      <FloatingPear mx={mx} my={my} size={34} px={14} py={-18} bobDur={3.6} spot={{ top: 66, left: 74 }} />
+      <FloatingPear mx={mx} my={my} size={64} px={22} py={14} bobDur={4.2} spot={{ top: 22, left: 12 }} className="hero-pear--lg" hint onPick={showFact} />
+      <FloatingPear mx={mx} my={my} size={44} px={-30} py={20} bobDur={5.1} spot={{ top: 30, left: 82 }} onPick={showFact} />
+      <FloatingPear mx={mx} my={my} size={34} px={14} py={-18} bobDur={3.6} spot={{ top: 66, left: 74 }} onPick={showFact} />
+
+      <AnimatePresence mode="wait">
+        {fact && (
+          <motion.p
+            key={fact.id}
+            className={`hero-fact hero-fact--${fact.side}`}
+            style={{ top: fact.y, left: fact.x }}
+            role="status"
+            initial={{ opacity: 0, scale: 0.6, rotate: -2 }}
+            animate={{ opacity: 1, scale: 1, rotate: -2 }}
+            exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.25 } }}
+            transition={{ delay: 0.3, type: "spring", bounce: 0.45, duration: 0.7 }}
+          >
+            <span className="hero-fact-label">fun fact:</span> {fact.text}
+          </motion.p>
+        )}
+      </AnimatePresence>
 
       <motion.div
         className="hero-scroll-hint"
@@ -126,6 +166,9 @@ export default function Hero({ started }: HeroProps) {
 
 type Spot = { top: number; left: number };
 
+/** where a picked pear was, in px relative to the hero, and which edge to hang the note from */
+type PickSpot = { x: number; y: number; side: "left" | "right" };
+
 /** how long the drop-and-bounce animation runs */
 const FALL_MS = 1900;
 
@@ -142,6 +185,7 @@ type FloatingPearProps = {
   className?: string;
   /** show the "click me!" sketch annotation */
   hint?: boolean;
+  onPick: (at: PickSpot) => void;
 };
 
 /** picks a fresh spot, keeping clear of the centered text column */
@@ -154,7 +198,7 @@ function randomSpot(): Spot {
   return { top, left };
 }
 
-function FloatingPear({ mx, my, size, px, py, bobDur, spot, className, hint }: FloatingPearProps) {
+function FloatingPear({ mx, my, size, px, py, bobDur, spot, className, hint, onPick }: FloatingPearProps) {
   const reduced = useReducedMotion();
   const [phase, setPhase] = useState<"floating" | "falling">("floating");
   const [dropY, setDropY] = useState(0);
@@ -168,11 +212,18 @@ function FloatingPear({ mx, my, size, px, py, bobDur, spot, className, hint }: F
   const drop = () => {
     if (phase !== "floating" || reduced || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    const hero = ref.current.closest("section");
-    const floor = hero ? hero.getBoundingClientRect().bottom : window.innerHeight;
-    setDropY(Math.max(floor - rect.bottom - 8, 60));
+    const hero = ref.current.closest("section")!.getBoundingClientRect();
+    setDropY(Math.max(hero.bottom - rect.bottom - 8, 60));
     setPicked(true);
     setPhase("falling");
+
+    const y = rect.top + rect.height / 2 - hero.top;
+    const onLeft = rect.left + rect.width / 2 < hero.left + hero.width / 2;
+    onPick(
+      onLeft
+        ? { x: rect.left - hero.left, y, side: "left" }
+        : { x: rect.right - hero.left, y, side: "right" },
+    );
   };
 
   // once it has fallen and faded, bring it back somewhere new

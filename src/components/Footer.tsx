@@ -61,7 +61,7 @@ export default function Footer() {
       </div>
 
       <p className="footer-note">
-        planted with care by {site.name} · {new Date().getFullYear()} 🍐
+        made by {site.name} · {new Date().getFullYear()} 🍐
       </p>
     </footer>
   );

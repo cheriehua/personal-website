@@ -41,24 +41,36 @@
   text-wrap: balance;
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 2.2rem;
+}
+
 .hero-cta {
   display: inline-block;
-  margin-top: 2.2rem;
   padding: 0.85rem 1.7rem;
   background: var(--green-accent);
   color: var(--bg);
   font-weight: 600;
   text-decoration: none;
-  /* slightly off-square and tilted, like a hand-stamped label */
   border-radius: 4px;
-  transform: rotate(-0.8deg);
   box-shadow: var(--shadow-soft);
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
 }
 
 .hero-cta:hover {
-  transform: translateY(-3px) rotate(-1deg) scale(1.03);
+  transform: translateY(-3px) scale(1.03);
   box-shadow: var(--shadow);
+}
+
+.hero-cta--secondary {
+  background: transparent;
+  color: var(--green-accent);
+  border: 2px solid var(--green-accent);
+  padding: calc(0.85rem - 2px) calc(1.7rem - 2px);
 }
 
 .hero-pear {
@@ -117,6 +129,39 @@
   left: 0;
   width: min(420px, 60vw);
   pointer-events: none;
+}
+
+/* the pencilled fun fact, pinned where the picked pear was hanging.
+   `translate` is used rather than `transform` so it doesn't fight
+   the scale/rotate that motion sets on the element */
+.hero-fact {
+  position: absolute;
+  z-index: 2;
+  width: max-content;
+  max-width: min(18rem, 60vw);
+  margin: 0;
+  translate: 0 -50%;
+  transform-origin: left center;
+  font-family: var(--font-hand);
+  font-size: clamp(1.25rem, 2.8vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--hint-ink);
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+.hero-fact--right {
+  translate: -100% -50%;
+  transform-origin: right center;
+  text-align: right;
+}
+
+.hero-fact-label {
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
 }
 
 .hero-scroll-hint {

@@ -1,9 +1,14 @@
 export const site = {
   name: "Cherie Hua",
   role: "Frontend Engineer",
-  tagline: "I'm a web developer focusing on building performant, interesting websites and web apps.",
   loadingCaption: "website is growing…",
 };
+
+export const funFacts = [
+  "Pears are my favorite fruit (obviously)",
+  "I like biking, reading, and collecting slime in my free time",
+  "Controversial opinion, but my favorite coding language is Python",
+];
 
 export const about = {
   kicker: "The Programmer",
@@ -69,9 +74,9 @@ export const projects: Project[] = [
 ];
 
 export const contact = {
-  kicker: "Come say hi",
-  title: "Let's build something together.",
-  blurb: "I would love to chat!",
+  kicker: "Let's chat",
+  title: "Contact information",
+  blurb: "Email preferred!",
   links: [
     { label: "Email", href: "mailto:cherie8hua@gmail.com" },
     { label: "GitHub", href: "https://github.com/cheriehua" },
